@@ -1,0 +1,415 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const featureGroups = [
+  {
+    title: "Calendar and meetings",
+    body: "Create, move, delete, and review events from natural language. Kairo can prepare Google Meet links and check your day before you commit."
+  },
+  {
+    title: "Gmail and inbox work",
+    body: "Summarize unread mail, search previous conversations, find useful email addresses, draft replies, and send only after review."
+  },
+  {
+    title: "Google Workspace",
+    body: "Search Drive, summarize Docs, Sheets, and Slides, create new workspace files, update content, beautify files, and turn notes into reminders."
+  },
+  {
+    title: "Reminders and contacts",
+    body: "Capture follow-ups, find local contacts, prepare contact-sharing messages, and keep personal tasks close to your daily plan."
+  }
+];
+
+const workflow = [
+  "Speak or type the request",
+  "Review Kairo's suggested action",
+  "Approve important changes",
+  "Keep the result in chat history"
+];
+---
+
+<SiteLayout
+  title="Kairo AI | Voice-first assistant for busy workdays"
+  description="Kairo AI turns voice and text into calendar, Gmail, reminders, contacts, and Google Workspace actions with review-first controls."
+  currentPath="/"
+>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Voice-first executive assistant</p>
+      <h1>Kairo AI turns daily admin into reviewed actions.</h1>
+      <p class="hero-text">
+        Plan meetings, summarize Gmail, manage reminders, search Drive, edit Google
+        Docs and Sheets, and organize your workday from one mobile assistant.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#features">Explore features</a>
+        <a class="button secondary" href="/privacy-policy">Read privacy policy</a>
+      </div>
+    </div>
+
+    <div class="hero-device" aria-label="Kairo AI mobile app preview">
+      <div class="phone-frame primary-phone">
+        <img src="/assets/home.png" alt="Kairo AI mobile home screen" />
+      </div>
+      <div class="phone-frame secondary-phone">
+        <img src="/assets/onboarding-1.png" alt="Kairo AI onboarding screen" />
+      </div>
+    </div>
+  </section>
+
+  <section class="metrics" aria-label="Core product areas">
+    <div>
+      <strong>Calendar</strong>
+      <span>Events, Meet links, conflicts</span>
+    </div>
+    <div>
+      <strong>Gmail</strong>
+      <span>Summaries, search, drafts</span>
+    </div>
+    <div>
+      <strong>Workspace</strong>
+      <span>Docs, Sheets, Slides, Drive</span>
+    </div>
+    <div>
+      <strong>Billing</strong>
+      <span>Pro plans and redeem codes</span>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="section-heading">
+      <p class="eyebrow">What Kairo handles</p>
+      <h2>One assistant for the work that usually breaks your focus.</h2>
+    </div>
+    <div class="feature-grid">
+      {featureGroups.map((feature) => (
+        <article class="feature-card">
+          <h3>{feature.title}</h3>
+          <p>{feature.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section split">
+    <div>
+      <p class="eyebrow">Built around review</p>
+      <h2>Useful automation without silent surprises.</h2>
+      <p>
+        Kairo separates understanding from execution. It can ask a clarification,
+        answer directly, or prepare a structured action. Destructive changes,
+        outgoing messages, mailbox edits, and file updates are designed for user
+        review before they happen.
+      </p>
+      <div class="workflow">
+        {workflow.map((step, index) => (
+          <div class="workflow-step">
+            <span>{index + 1}</span>
+            <strong>{step}</strong>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="image-pair">
+      <img src="/assets/settings.png" alt="Kairo AI settings and connected services screen" />
+      <img src="/assets/subscription.png" alt="Kairo AI subscription screen" />
+    </div>
+  </section>
+
+  <section class="section audience">
+    <div>
+      <p class="eyebrow">For operators and teams</p>
+      <h2>Personal productivity today, workspace readiness tomorrow.</h2>
+      <p>
+        The app supports personal sign-in, organizations, teams, chat history,
+        connected accounts, Pro entitlements, RevenueCat subscriptions, and
+        redeem-code based access. The admin console gives operators a protected
+        view of users, usage, subscriptions, and codes.
+      </p>
+    </div>
+    <a class="button primary" href="/terms-of-service">View terms</a>
+  </section>
+</SiteLayout>
+
+<style>
+  .hero {
+    display: grid;
+    width: min(1160px, calc(100% - 32px));
+    min-height: calc(100vh - 72px);
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 0.92fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 74px);
+    margin: 0 auto;
+    padding: 54px 0 44px;
+  }
+
+  .hero h1 {
+    max-width: 760px;
+    margin: 12px 0 18px;
+    font-size: clamp(3rem, 7vw, 6.8rem);
+    line-height: 0.98;
+    letter-spacing: 0;
+  }
+
+  .hero-text {
+    max-width: 650px;
+    color: #3f4d48;
+    font-size: clamp(1.1rem, 2vw, 1.34rem);
+    font-weight: 650;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .hero-device {
+    position: relative;
+    min-height: 610px;
+  }
+
+  .phone-frame {
+    position: absolute;
+    overflow: hidden;
+    border: 10px solid #18221f;
+    border-radius: 34px;
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+
+  .phone-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .primary-phone {
+    right: 0;
+    top: 20px;
+    width: min(320px, 72vw);
+    aspect-ratio: 390 / 844;
+  }
+
+  .secondary-phone {
+    left: 0;
+    bottom: 8px;
+    width: 220px;
+    aspect-ratio: 390 / 844;
+    border-width: 8px;
+  }
+
+  .metrics {
+    display: grid;
+    width: min(1160px, calc(100% - 32px));
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin: 0 auto;
+    background: var(--line);
+  }
+
+  .metrics div {
+    background: rgba(255, 255, 255, 0.86);
+    padding: 22px;
+  }
+
+  .metrics strong,
+  .metrics span {
+    display: block;
+  }
+
+  .metrics strong {
+    font-size: 1rem;
+    font-weight: 950;
+  }
+
+  .metrics span {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .section {
+    width: min(1160px, calc(100% - 32px));
+    margin: 0 auto;
+    padding-top: 96px;
+  }
+
+  .section-heading {
+    max-width: 690px;
+  }
+
+  .section h2 {
+    margin: 10px 0 16px;
+    font-size: clamp(2rem, 4vw, 3.8rem);
+    line-height: 1.04;
+    letter-spacing: 0;
+  }
+
+  .section p {
+    color: #3f4d48;
+    font-size: 1.08rem;
+    font-weight: 620;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+  }
+
+  .feature-card {
+    min-height: 252px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(19, 31, 28, 0.07);
+  }
+
+  .feature-card h3 {
+    margin: 0;
+    font-size: 1.18rem;
+  }
+
+  .feature-card p {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(360px, 1fr);
+    align-items: center;
+    gap: clamp(28px, 6vw, 72px);
+  }
+
+  .workflow {
+    display: grid;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .workflow-step {
+    display: flex;
+    min-height: 54px;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    padding: 10px 14px;
+  }
+
+  .workflow-step span {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 950;
+  }
+
+  .workflow-step strong {
+    font-size: 0.98rem;
+  }
+
+  .image-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .image-pair img {
+    overflow: hidden;
+    border: 8px solid #17211e;
+    border-radius: 30px;
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+
+  .audience {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-top: 96px;
+    padding: clamp(28px, 5vw, 46px);
+    background:
+      linear-gradient(135deg, rgba(8, 116, 106, 0.1), rgba(194, 138, 47, 0.1)),
+      #fff;
+  }
+
+  .audience div {
+    max-width: 720px;
+  }
+
+  @media (max-width: 980px) {
+    .hero,
+    .split {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      min-height: auto;
+      padding-top: 46px;
+    }
+
+    .hero-device {
+      min-height: 560px;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .feature-grid,
+    .metrics {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .audience {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .hero h1 {
+      font-size: clamp(2.6rem, 14vw, 4.5rem);
+    }
+
+    .hero-device {
+      min-height: 488px;
+    }
+
+    .primary-phone {
+      width: min(285px, 78vw);
+    }
+
+    .secondary-phone {
+      width: 172px;
+    }
+
+    .feature-grid,
+    .metrics,
+    .image-pair {
+      grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+      min-height: auto;
+    }
+  }
+</style>
